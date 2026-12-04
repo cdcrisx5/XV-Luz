@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de audio - Luz Itzayana</title>
+</head>
+<body style="background:#071633;color:#f5dfaa;text-align:center;padding:40px;font-family:Georgia">
+
+<h1>Luz Itzayana</h1>
+<p>Prueba de reproducción musical</p>
+
+<button id="play" style="font-size:28px;padding:12px 22px;border-radius:50%;cursor:pointer">
+♫
+</button>
+
+<p id="mensaje">Toca la nota para escuchar nuestra canción</p>
+
+<audio id="cancion" preload="none">
+  <source src="./Encanto%20-%20Dos%20Oruguitas%20-%20Lin-Manuel%20Miranda%20WDR%20Funkhausorchester.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const audio = document.getElementById("cancion");
+const boton = document.getElementById("play");
+const mensaje = document.getElementById("mensaje");
+
+boton.addEventListener("click", async () => {
+  try {
+    await audio.play();
+    mensaje.textContent = "¡Nuestra canción está sonando!";
+    boton.textContent = "♪";
+  } catch (error) {
+    mensaje.textContent = "No se pudo reproducir: " + error.message;
+  }
+});
+</script>
+
+</body>
+</html>
